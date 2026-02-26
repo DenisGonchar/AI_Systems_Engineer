@@ -16,19 +16,17 @@ AI Systems Engineer — интеллектуальная система расч
 
 ---
 
+
 # 📂 Структура проекта
 
-assistant_ai/
-│
-├── models/ # ORM модели
-├── repositories/ # Доступ к данным
-├── core/ # Логика
-├── services/ # Оркестрация use-case
-├── application/ # LLM слой
-├── infrastructure/ # Внешние интеграции
-├── api/ # Telegram интерфейс
-└── knowledge/ # Excel и RAG источники
-
+* `assistant_ai/models/` — ORM‑модели;
+* `assistant_ai/repositories/` — доступ к данным;
+* `assistant_ai/core/` — бизнес‑логика;
+* `assistant_ai/services/` — оркестрация use‑case;
+* `assistant_ai/application/` — LLM‑слой;
+* `assistant_ai/infrastructure/` — внешние интеграции;
+* `assistant_ai/api/` — Telegram‑интерфейс;
+* `assistant_ai/knowledge/` — Excel и RAG‑источники.
 ---
 
 # 🔧 Tool-Based Design
@@ -127,28 +125,21 @@ LLM не:
 
 # 🔄 Sequence Flow
 
-User (Telegram)
-↓
-LLM Agent
-↓
-Tool Selection
-↓
-Service Layer
-↓
-Core Engine
-↓
-Repository
-↓
-Database
-↓
-Response
+1. **User (Telegram)**  
+2. **LLM Agent**
+3. **Tool Selection**
+4. **Service Layer**
+5. **Core Engine**
+6. **Repository**
+7. **Database**
+8. **Response**
 
 ---
 
 # 🧩 RAG Подсистема
 
 Источник данных:
-knowledge/documents/
+* `knowledge/documents/`
 
 Используется для:
 - Информационных запросов
