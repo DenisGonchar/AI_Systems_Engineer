@@ -1,6 +1,10 @@
 from llama_index.core.tools import FunctionTool
 from jinja2 import Template
 
+from utils.logger import Logger
+
+log = Logger()
+
 def build_calculate_tool(workflow_service):
     # Шаблон ответа в формате Markdown
     response_template = Template("""
@@ -21,11 +25,16 @@ def build_calculate_tool(workflow_service):
         {% endif %}
 
         """)
+    
     async def calculate_material(work_type: str, user_inputs: dict):
         '''
         Считает количество материала
         '''
+        log.info(f"calculate_material_tool вызван с параметрами: {work_type}, {user_inputs}")
+        
         result = await workflow_service.calculation_and_check(work_type, user_inputs)
+        
+        log.info(f"Результат расчета: {result}")
         
         calc = result['calculation']
         warehouse = result['warehouse']

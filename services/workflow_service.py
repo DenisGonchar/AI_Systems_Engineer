@@ -3,6 +3,10 @@ from repositories.warehouse_repository import WarehouseRepository
 from repositories.work_type_repository import WorkTypeRepository
 from services.calculation_service import CalculationService
 
+from utils.logger import Logger
+
+log = Logger()
+
 class WorkflowService:
     def __init__(self, session):
         self.session = session
@@ -39,6 +43,7 @@ class WorkflowService:
         #Склад
         material = await self.calculation_service.material_repo.get_by_worktype_name(work_type_name)
         if not material:
+            log.error(f'Такого материала ({work_type_name}) на складе нет!')
             return {'error': 'Такого материала на складе нет!'}
         
         in_stock = await self.warehouse_repo.get_quantity(material.id)

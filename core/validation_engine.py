@@ -1,3 +1,7 @@
+from utils.logger import Logger
+
+log = Logger()
+
 class ValidationEngine:
     def apply(
         self,
@@ -18,6 +22,7 @@ class ValidationEngine:
             
             #Обезательные переменные
             if rules.get('required') and value is None:
+                log.error(f'Переменная {var} обязательна для расчета')  
                 raise ValueError(f"Переменная {var} обязательна для расчета")
             
             #Default

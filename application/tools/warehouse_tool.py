@@ -1,6 +1,10 @@
 from llama_index.core.tools import FunctionTool
 from jinja2 import Template
 
+from utils.logger import Logger
+
+log = Logger()
+
 def build_warehouse_tool(workflow_service):
     # Шаблон ответа в формате Markdown
     response_template = Template("""
@@ -21,7 +25,13 @@ def build_warehouse_tool(workflow_service):
         '''
         Проверяет наличие материала на складе
         '''
+        
+        log.info(f'warehouse_tool вызвант с поиском материала: {material_name}')
+        
         result = await workflow_service.check_stock(material_name)
+        
+        log.info(f'Результат поиска: {result}')
+        
         response = response_template.render(result=result)
 
         return response

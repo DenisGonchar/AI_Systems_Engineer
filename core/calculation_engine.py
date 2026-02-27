@@ -1,6 +1,9 @@
 from  dataclasses import dataclass
 from typing import Dict
 
+from utils.logger import Logger
+
+log = Logger()
 
 @dataclass
 class CalculationResult:
@@ -36,6 +39,8 @@ class CalculationEngine:
         #валидация и заполнение дефолтами
         variables = self.validation_engine.apply(required_vars, variables, formula.required_params)
         
+        print(variables)
+        
         #Оставляем только нужные для формулы переменные
         final_variables = {
             var: variables.get(var)
@@ -49,10 +54,16 @@ class CalculationEngine:
         ]
         
         if missing_vars:
+            log.error(f"Не хватает переменных для расчета: {missing_vars}")
             raise ValueError(f"Не хватает переменных для расчета: {missing_vars}")
         
+        log.info(f'Параметры для расчета: {missing_vars}')
         #Вычисляем
         total_amount = self.formula_engine.calculate(formula.expression, final_variables)
+        
+        log.debug(f'Подставляем параметры: {final_variables}')
+        log.debug(f'Итог вычисления: {total_amount}')
+        
          
         #Сохраняем результат
         return CalculationResult(

@@ -10,6 +10,10 @@ from repositories.formula_repository import FormulaRepository
 from repositories.history_repository import HistoryRepository
 from repositories.work_type_repository import WorkTypeRepository
 
+from utils.logger import Logger
+
+log = Logger()
+
 class CalculationService:
     def __init__(self, session):
         self.session = session
@@ -24,21 +28,29 @@ class CalculationService:
         #Получаем тип работы
         work_type = await self.work_type_repo.get_id(work_type_name)
         if not work_type:
+            log.error(f'Тип работы не найден {work_type_name}')
             raise ValueError('Тип работы не найден')
         
         #Получаем материал
         material = await self.material_repo.get_by_id(work_type.id)
         if not material:
+            log.error(f'Материал не найден')
             raise ValueError('Материал не найден')
+        
+        log.debug(f'Найден материал: {material.name}')
         
         #Получаем формулу для материала
         formula = await self.formula_repo.get_by_work_type(work_type.id)
         if not formula:
+            log.error(f'Формула не найдена')
             raise ValueError('Формула не найдена')
+        
+        log.debug(f'Найдена формула: {formula.expression}')
         
         #Проверяем наличие спецификации
         spec = material.specification
         if not spec:
+            log.error(f'У материала ({material.name}) нет спецификации')
             raise ValueError('У материала нет спецификации')
         
         #Параметры из спецификации

@@ -2,6 +2,10 @@ from llama_index.core.tools import FunctionTool
 from llama_index.core.storage import StorageContext
 from llama_index.core import VectorStoreIndex, SimpleDirectoryReader
 
+from utils.logger import Logger
+
+log = Logger()
+
 def build_rag_tool():
     
     documents = SimpleDirectoryReader('knowledge/documents').load_data()
@@ -9,7 +13,16 @@ def build_rag_tool():
     query_engine =index.as_query_engine()
     
     async def rag_search(question: str):
+        log.info(f'rag поиск по запросу: {question}')
+        
         response = query_engine.query(question)
+        
+        nodes = response.source_nodes
+        
+        log.info(f'Найдено {len(nodes)} документов')
+        for node in nodes:
+            log.info(f'Score: {node.score}')
+        
         return str(response) 
     
     return FunctionTool.from_defaults(
